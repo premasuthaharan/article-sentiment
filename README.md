@@ -13,40 +13,87 @@ This project implements a complete pipeline for financial sentiment analysis and
 5. **Backtesting**: Simulate trading performance with historical data
 6. **Visualization**: Display trends and results
 
-## Current Status: Phase 1 Complete ✅
+## Current Status: Phase 2 Complete ✅
 
-### Implemented Features
-
-- ✅ Project structure and directory organization
-- ✅ Comprehensive requirements.txt with all dependencies
-- ✅ Financial news data collector (Reuters Markets scraping)
+### Phase 1: Data Collection & Preprocessing ✅
+- ✅ Guardian API integration for ethical news collection
 - ✅ Advanced text preprocessing pipeline with NLTK
-- ✅ Sample data generation and processing demonstration
-- ✅ Jupyter notebook with complete workflow examples
+- ✅ Secure API key management with .env configuration
+- ✅ Comprehensive data validation and cleaning
+
+### Phase 2: Sentiment Analysis & Trading Signals ✅
+- ✅ **FinBERT Integration**: Financial domain-specific BERT model
+- ✅ **VADER Integration**: Fast lexicon-based sentiment analysis
+- ✅ **Combined Scoring**: Weighted ensemble for robust predictions
+- ✅ **Trading Signal Generation**: Multi-factor signal algorithm
+- ✅ **Risk Assessment**: Automated risk level classification
+- ✅ **Portfolio Management**: Signal aggregation and ranking
+- ✅ **Batch Processing**: Efficient analysis of large datasets
+
+### Phase 3: Backtesting & Dashboard (Next)
+- 🔄 Historical performance backtesting framework
+- 🔄 Interactive Streamlit dashboard
+- 🔄 Real-time monitoring and alerts
+- 🔄 Advanced analytics and optimization
 
 ## Project Structure
 
 ```
 article-sentiment/
 ├── src/
-│   ├── data_collector.py      # Reuters news scraping
-│   ├── text_preprocessor.py   # Text cleaning and NLP pipeline
-│   ├── sentiment_analyzer.py  # [Phase 2] FinBERT/VADER integration
-│   └── signal_generator.py    # [Phase 2] Trading signal generation
+│   ├── data_collector.py         # Guardian API news collection
+│   ├── text_preprocessor.py      # Text cleaning and NLP pipeline
+│   ├── sentiment_analyzer.py     # ✅ FinBERT/VADER sentiment analysis
+│   └── signal_generator.py       # ✅ Trading signal generation
 ├── data/
-│   ├── raw/                   # Raw scraped data
-│   └── processed/             # Cleaned and processed data
-├── models/                    # Trained models and configurations
+│   ├── raw/                      # Raw news data from Guardian API
+│   ├── processed/                # Sentiment analysis results
+│   └── signals/                  # Generated trading signals
+├── models/                       # Trained models and configurations
 ├── notebooks/
-│   ├── 01_data_acquisition_and_preprocessing.ipynb  # Current phase
-│   └── 02_sentiment_analysis.ipynb                  # Next phase
-├── requirements.txt           # Python dependencies
-└── README.md                  # This file
+│   ├── 01_data_acquisition_and_preprocessing.ipynb  # Phase 1
+│   ├── 02_sentiment_analysis_and_signals.ipynb     # ✅ Phase 2
+│   └── 03_backtesting_and_dashboard.ipynb          # Phase 3 (next)
+├── requirements.txt              # Python dependencies
+├── .env.example                  # Environment variables template
+├── .gitignore                    # Git ignore rules (excludes .env)
+├── GUARDIAN_API_SETUP.md         # Guardian API setup guide
+├── SECURITY.md                   # Security best practices
+└── README.md                     # This file
 ```
+
+## 🚀 Key Features
+
+### 📰 Data Collection
+- **Guardian API Integration**: Ethical, legal access to high-quality financial news
+- **Multi-section Support**: Business, economics, money sections
+- **Rich Metadata**: Publication dates, sections, tags, and more
+- **Rate Limiting**: Respectful API usage with configurable delays
+- **Error Handling**: Robust data collection with retry mechanisms
+
+### 🧠 Advanced Sentiment Analysis
+- **FinBERT Model**: State-of-the-art financial domain BERT model
+- **VADER Integration**: Fast, lexicon-based sentiment analysis
+- **Ensemble Scoring**: Combined predictions for improved accuracy
+- **Confidence Metrics**: Reliability scores for each prediction
+- **Batch Processing**: Efficient analysis of large datasets
+
+### 📈 Trading Signal Generation
+- **Multi-factor Analysis**: Sentiment, volume, volatility, and confidence
+- **Risk Assessment**: Automated risk level classification (LOW → EXTREME)
+- **Signal Types**: BUY, SELL, HOLD, STRONG_BUY, STRONG_SELL
+- **Portfolio Management**: Signal aggregation and ranking
+- **Configurable Rules**: Customizable thresholds and parameters
+
+### 🔒 Security & Best Practices
+- **Environment Variables**: Secure API key management with .env files
+- **Git Security**: Comprehensive .gitignore to prevent secret leaks
+- **Documentation**: Detailed setup guides and security practices
+- **Error Handling**: Graceful failures and informative logging
 
 ## Quick Start
 
-### 1. Installation
+### 1. Setup Environment
 
 ```bash
 # Clone the repository
@@ -56,39 +103,55 @@ cd article-sentiment
 # Install dependencies
 pip install -r requirements.txt
 
-# Download NLTK data
-python -c "import nltk; nltk.download('punkt'); nltk.download('stopwords'); nltk.download('wordnet')"
+# Setup environment variables
+cp .env.example .env
+# Edit .env and add your Guardian API key (see GUARDIAN_API_SETUP.md)
 ```
 
-### 2. Run Data Collection
+### 2. Guardian API Setup
+
+1. Get your free Guardian API key: [Guardian Open Platform](https://open-platform.theguardian.com/access/)
+2. Add it to your `.env` file:
+   ```bash
+   GUARDIAN_API_KEY=your-api-key-here
+   ```
+
+### 3. Run Complete Analysis
 
 ```python
+# Complete pipeline example
 from src.data_collector import FinancialNewsCollector
+from src.sentiment_analyzer import FinancialSentimentAnalyzer
+from src.signal_generator import TradingSignalGenerator
 
-# Collect headlines from Reuters
+# 1. Collect financial news
 collector = FinancialNewsCollector()
-headlines = collector.collect_headlines(max_pages=1)
-filepath = collector.save_to_csv(headlines)
-print(f"Collected {len(headlines)} headlines saved to {filepath}")
+headlines = collector.collect_headlines(
+    sections=['business', 'economics'], 
+    days_back=7
+)
+
+# 2. Analyze sentiment
+analyzer = FinancialSentimentAnalyzer()
+sentiment_df = analyzer.analyze_dataframe(headlines, text_column='headline')
+
+# 3. Generate trading signals
+signal_generator = TradingSignalGenerator()
+market_signal = signal_generator.generate_signal(sentiment_df, symbol="MARKET")
+
+print(f"Market Signal: {market_signal.signal_type.value}")
+print(f"Confidence: {market_signal.confidence:.3f}")
+print(f"Risk Level: {market_signal.risk_level.value}")
 ```
 
-### 3. Preprocess Text Data
-
-```python
-from src.text_preprocessor import TextPreprocessor
-import pandas as pd
-
-# Load and preprocess headlines
-df = pd.read_csv(filepath)
-preprocessor = TextPreprocessor()
-processed_df = preprocessor.preprocess_dataframe(df)
-processed_filepath = preprocessor.save_processed_data(processed_df)
-```
-
-### 4. Explore the Jupyter Notebook
+### 4. Explore Jupyter Notebooks
 
 ```bash
+# Phase 1: Data collection and preprocessing
 jupyter notebook notebooks/01_data_acquisition_and_preprocessing.ipynb
+
+# Phase 2: Sentiment analysis and trading signals (NEW!)
+jupyter notebook notebooks/02_sentiment_analysis_and_signals.ipynb
 ```
 
 ## Key Components

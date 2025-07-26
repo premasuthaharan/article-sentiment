@@ -12,6 +12,7 @@ python-dotenv>=1.0.0  # Load environment variables from .env file
 # Natural Language Processing
 nltk>=3.8.0  # Natural Language Toolkit for text processing
 transformers>=4.21.0  # Hugging Face transformers for pre-trained models (FinBERT)
+vaderSentiment>=3.3.2  # VADER sentiment analysis tool
 
 # Machine Learning and AI
 torch>=2.0.0  # PyTorch - dependency for transformers
