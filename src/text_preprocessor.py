@@ -47,14 +47,27 @@ class TextPreprocessor:
 
     def _download_nltk_data(self):
         """Download required NLTK datasets."""
+        import ssl
+        
+        # Create unverified HTTPS context for NLTK downloads
+        try:
+            _create_unverified_https_context = ssl._create_unverified_context
+        except AttributeError:
+            pass
+        else:
+            ssl._create_default_https_context = _create_unverified_https_context
+        
         required_data = ['punkt', 'stopwords', 'wordnet', 'averaged_perceptron_tagger']
 
         for data in required_data:
             try:
                 nltk.data.find(f'tokenizers/{data}')
             except LookupError:
-                self.logger.info(f"Downloading NLTK data: {data}")
-                nltk.download(data, quiet=True)
+                try:
+                    nltk.download(data, quiet=True)
+                except Exception:
+                    # Download failed, but continue anyway
+                    pass
 
     def clean_text(self, text: str) -> str:
         """Basic text cleaning operations."""

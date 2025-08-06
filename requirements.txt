@@ -21,10 +21,11 @@ scipy>=1.10.0  # Scientific computing library
 # Financial data
 yfinance>=0.2.0  # Yahoo Finance API for stock data
 
-# Data visualization (for future phases)
+# Data visualization and dashboards
 matplotlib>=3.6.0  # Plotting library
 seaborn>=0.12.0  # Statistical data visualization
 plotly>=5.15.0  # Interactive plotting library
+streamlit>=1.25.0  # Web app framework for interactive dashboards
 
 # Jupyter notebook support
 jupyter>=1.0.0  # Jupyter notebook environment
@@ -35,5 +36,6 @@ pytest>=7.1.0  # Testing framework
 black>=22.6.0  # Code formatter
 flake8>=5.0.0  # Code linter
 
-# Optional: For future Streamlit dashboard
-streamlit>=1.25.0  # Web app framework for interactive dashboards
+# Dashboard and deployment
+streamlit>=1.25.0  # ✅ Interactive web dashboard framework
+watchdog>=3.0.0  # File system monitoring for better Streamlit performance
